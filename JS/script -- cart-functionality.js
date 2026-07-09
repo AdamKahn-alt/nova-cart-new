@@ -2,6 +2,17 @@ console.log("Cart Functionality Script Connected");
 document.addEventListener("DOMContentLoaded", function () {
   const STORAGE_KEY = "novacart_cart_localstorage";
 
+  // Remove anchor wrappers linking directly to cart.html that contain Add to Cart buttons
+  // This ensures buttons don't navigate away and lets the JS handle cart behavior
+  document.querySelectorAll('a[href="cart.html"]').forEach(function (a) {
+    const btn = a.querySelector(
+      "button.product-button, button#add-to-cart-btn",
+    );
+    if (btn) {
+      a.replaceWith(btn);
+    }
+  });
+
   // Utility: parse price string like "$ 1,234.56" -> 1234.56
   function parsePrice(str) {
     if (!str) return 0;
